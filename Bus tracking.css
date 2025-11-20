@@ -1,0 +1,776 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sr-primary: #4b7bec;
+    --sr-secondary: #45aaf2;
+    --sr-success: #28a745;
+    --sr-info: #17a2b8;
+    --sr-warning: #ffc107;
+    --sr-danger: #dc3545;
+    --sr-dark: #343a40;
+    --sr-light: #dde7fc;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--sr-light);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Responsive Login Card */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    margin: 1rem;
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+}
+
+.bg {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)),
+        url('https://akm-img-a-in.tosshub.com/sites/resources/campus/prod/img/campusview/2023/7/campus1ae8e9cc0837e479454194320.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+
+@media (min-width: 768px) {
+    .login-card {
+        max-width: 500px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .login-card {
+        max-width: 450px;
+    }
+}
+
+/* SR University Header Gradient */
+.sr-header {
+    background: linear-gradient(135deg, var(--sr-primary), var(--sr-secondary)) !important;
+    border: none;
+}
+
+.sr-btn-primary {
+    background: linear-gradient(135deg, var(--sr-primary), var(--sr-secondary));
+    border: none;
+    color: white;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sr-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 154, 86, 0.4);
+    color: white;
+}
+
+/* Responsive Role Buttons */
+.role-btn-responsive {
+    padding: 12px 8px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.role-btn-responsive i {
+    font-size: 1.2rem;
+}
+
+.role-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+@media (min-width: 768px) {
+    .role-btn-responsive {
+        padding: 15px 12px;
+        min-height: 80px;
+    }
+
+    .role-btn-responsive i {
+        font-size: 1.4rem;
+    }
+
+    .role-text {
+        font-size: 0.9rem;
+    }
+}
+
+/* Dashboard Container - Responsive */
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Mobile Header Styles */
+.mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.status-bar {
+    background: linear-gradient(135deg, var(--sr-primary), var(--sr-secondary));
+    color: white;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status-icons i {
+    font-size: 12px;
+}
+
+.header-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.logout-btn {
+    border-radius: 20px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+}
+
+/* Desktop Header */
+.desktop-header .navbar {
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard Content - Responsive Padding */
+.dashboard-content {
+    padding: 1rem 0;
+    min-height: calc(100vh - 120px);
+}
+
+@media (min-width: 768px) {
+    .dashboard-content {
+        padding: 2rem 0;
+    }
+}
+
+.dashboard-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--sr-dark);
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .dashboard-title {
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+    }
+}
+
+/* Enhanced Dashboard Cards */
+.dashboard-card {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    border: none;
+    background-color: #ecf791;
+}
+
+.student-board {
+    background-color: #e1effd;
+    border-radius: 20px;
+}
+
+.border-green {
+    border-left: 15px solid #28a745;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Bus Icon Responsive */
+.bus-icon-large {
+    font-size: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .bus-icon-large {
+        font-size: 3rem;
+    }
+}
+
+/* Map Container - Responsive Height */
+.map-card {
+    background: var(--sr-light);
+    border-radius: 15px;
+}
+
+.map-container {
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .map-container {
+        height: 300px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .map-container {
+        height: 350px;
+    }
+}
+
+/* Map Background Pattern */
+.map-background {
+    background-image:
+        linear-gradient(45deg, #e9ecef 25%, transparent 25%),
+        linear-gradient(-45deg, #e9ecef 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e9ecef 75%),
+        linear-gradient(-45deg, transparent 75%, #e9ecef 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Bus Route Line */
+.bus-route {
+    top: 50%;
+    left: 15%;
+    width: 70%;
+    height: 4px;
+    background: var(--sr-primary);
+    border-radius: 2px;
+    transform: translateY(-50%);
+}
+
+.route-start {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--sr-primary);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 3px rgba(255, 154, 86, 0.3);
+}
+
+/* Animated Bus */
+.bus-moving {
+    top: 30%;
+    left: 45%;
+    font-size: 2rem;
+    animation: busMove 3s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+    .bus-moving {
+        font-size: 2.5rem;
+    }
+}
+
+@keyframes busMove {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(15px);
+    }
+}
+
+/* Location Pins */
+.location-pin {
+    font-size: 1.5rem;
+}
+
+.home-pin {
+    top: 25%;
+    left: 20%;
+}
+
+.school-pin {
+    top: 25%;
+    right: 20%;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Stats Cards */
+.stats-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    background-color: #dde7fc;
+    border: 2px solid #3059e0;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stats-icon {
+    font-size: 1.5rem;
+}
+
+/* Modern Action Buttons - Responsive */
+.action-btn-modern {
+    border-radius: 15px;
+    border: none;
+    padding: 20px 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn-modern i {
+    font-size: 1.2rem;
+}
+
+.action-btn-modern span {
+    font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .action-btn-modern {
+        padding: 25px 20px;
+        min-height: 90px;
+    }
+
+    .action-btn-modern i {
+        font-size: 1.4rem;
+    }
+
+    .action-btn-modern span {
+        font-size: 0.9rem;
+    }
+}
+
+.action-btn-modern:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Button Color Variations */
+.check-in-btn {
+    background: linear-gradient(135deg, var(--sr-primary), var(--sr-secondary));
+    color: white;
+}
+
+.help-btn {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+}
+
+.settings-btn {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    color: white;
+}
+
+.notification-btn {
+    background: linear-gradient(135deg, var(--sr-warning), #e0a800);
+    color: white;
+}
+
+.call-btn {
+    background: linear-gradient(135deg, var(--sr-success), #1e7e34);
+    color: white;
+}
+
+.message-btn {
+    background: linear-gradient(135deg, var(--sr-info), #117a8b);
+    color: white;
+}
+
+.support-btn {
+    background: linear-gradient(135deg, #6f42c1, #59359a);
+    color: white;
+}
+
+.alerts-btn {
+    background: linear-gradient(135deg, var(--sr-danger), #bd2130);
+    color: white;
+}
+
+/* Parent Dashboard Specific Styles */
+.student-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .student-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+}
+
+.route-info {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+/* Progress Bar Enhancement */
+.progress-animated .progress-bar {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-animated .progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Parent Map Enhancements */
+.parent-map {
+    height: 250px;
+}
+
+@media (min-width: 768px) {
+    .parent-map {
+        height: 300px;
+    }
+}
+
+.parent-bus-route {
+    top: 50%;
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background: var(--sr-primary);
+    border-radius: 2px;
+    transform: translateY(-50%);
+}
+
+.route-point {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    top: 90%;
+    transform: translateY(-50%);
+}
+
+.home-point {
+    left: 0;
+    background: var(--sr-success);
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.3);
+}
+
+.school-point {
+    right: 0;
+    background: var(--sr-danger);
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.3);
+}
+
+.parent-bus-moving {
+    top: 35%;
+    left: 50%;
+    font-size: 2rem;
+    animation: parentBusMove 4s ease-in-out infinite;
+}
+
+@keyframes parentBusMove {
+
+    0%,
+    100% {
+        transform: translateX(-20px);
+    }
+
+    50% {
+        transform: translateX(20px);
+    }
+}
+
+.location-marker {
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.home-marker {
+    top: 20%;
+    left: 15%;
+}
+
+.school-marker {
+    top: 20%;
+    right: 15%;
+}
+
+.marker-icon {
+    font-size: 1.5rem;
+}
+
+.marker-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--sr-dark);
+    margin-top: 2px;
+}
+
+.current-location-pulse {
+    top: 45%;
+    left: 40%;
+    width: 20px;
+    height: 20px;
+    background: #007bff;
+    border-radius: 50%;
+    animation: locationPulse 2s infinite;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes locationPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Timeline Status */
+.timeline-status {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.status-item.completed {
+    background: rgba(40, 167, 69, 0.1);
+    border-left: 4px solid var(--sr-success);
+}
+
+.status-item.active {
+    background: rgba(0, 123, 255, 0.1);
+    border-left: 4px solid #007bff;
+    animation: activeStatusPulse 2s infinite;
+}
+
+.status-item.pending {
+    background: rgba(108, 117, 125, 0.1);
+    border-left: 4px solid #6c757d;
+}
+
+@keyframes activeStatusPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.status-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 0.9rem;
+}
+
+.completed .status-icon {
+    background: var(--sr-success);
+    color: white;
+}
+
+.active .status-icon {
+    background: #007bff;
+    color: white;
+}
+
+.pending .status-icon {
+    background: #6c757d;
+    color: white;
+}
+
+/* Contact Info */
+.contact-info {
+    padding: 15px;
+    background: var(--sr-light);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* Responsive Utilities */
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Tablet Adjustments */
+@media (min-width: 768px) and (max-width: 991px) {
+    .action-btn-modern {
+        min-height: 85px;
+    }
+
+    .map-container {
+        height: 280px;
+    }
+}
+
+/* Desktop Enhancements */
+@media (min-width: 1200px) {
+    .dashboard-content {
+        padding: 3rem 0;
+    }
+
+    .dashboard-card {
+        margin-bottom: 2rem;
+    }
+
+    .action-btn-modern {
+        min-height: 100px;
+        padding: 30px 25px;
+    }
+
+    .action-btn-modern i {
+        font-size: 1.6rem;
+    }
+}
+
+/* Loading Spinner */
+.spinner-border-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Toast Notifications - Responsive */
+@media (max-width: 576px) {
+    .toast-container {
+        left: 1rem;
+        right: 1rem;
+        top: 1rem !important;
+        width: auto !important;
+    }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #FFFFFF;
+        color: #000000;
+    }
+
+    .dashboard-card {
+        background: #FFFFFf;
+        border: 1px solid #444;
+    }
+
+    .map-background {
+        width: 100vw;
+        height: 100vh;
+    }
+}

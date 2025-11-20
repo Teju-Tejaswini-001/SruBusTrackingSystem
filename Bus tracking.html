@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR University - Bus Tracking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- LOGIN SECTION - Responsive for all devices -->
+    <div id="loginSection" class="container-fluid vh-100 d-flex justify-content-center align-items-center mt-5 bg">
+        <div class="card shadow-lg login-card mt-5">
+            <!-- Header -->
+            <div class="card-header text-white text-center p-4 sr-header">
+                <div class="mb-2 mt-5">
+                    <i class="fas fa-graduation-cap fa-2x"></i>
+                </div>
+                <h1 class="h3 mb-1">SR UNIVERSITY</h1>
+                <p class="mb-0 opacity-75">School of CS&AI</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="card-body p-4">
+                <h2 class="h4 text-center mb-4">Bus Tracking System</h2>
+
+                <!-- Error Alert -->
+                <div id="errorAlert" class="alert alert-danger d-none" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <span id="errorMessage"></span>
+                </div>
+
+                <!-- Success Alert -->
+                <div id="successAlert" class="alert alert-success d-none" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <span id="successMessage"></span>
+                </div>
+
+                <form id="loginForm">
+                    <!-- Role Selection - Responsive Grid -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Select Your Role</label>
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3 col-lg-6">
+                                <input type="radio" class="btn-check" name="role" id="student" value="student" checked>
+                                <label class="btn btn-outline-warning w-100 role-btn-responsive" for="student">
+                                    <i class="fas fa-user-graduate d-block mb-1"></i>
+                                    <span class="role-text">Student</span>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-6">
+                                <input type="radio" class="btn-check" name="role" id="parent" value="parent">
+                                <label class="btn btn-outline-warning w-100 role-btn-responsive" for="parent">
+                                    <i class="fas fa-users d-block mb-1"></i>
+                                    <span class="role-text">Parent</span>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-6">
+                                <input type="radio" class="btn-check" name="role" id="driver" value="driver">
+                                <label class="btn btn-outline-warning w-100 role-btn-responsive" for="driver">
+                                    <i class="fas fa-car d-block mb-1"></i>
+                                    <span class="role-text">Driver</span>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-6">
+                                <input type="radio" class="btn-check" name="role" id="admin" value="admin">
+                                <label class="btn btn-outline-warning w-100 role-btn-responsive" for="admin">
+                                    <i class="fas fa-user-shield d-block mb-1"></i>
+                                    <span class="role-text">Admin</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" placeholder="student@edu.in" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" value="student123" required>
+                            <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn w-100 mb-3 sr-btn-primary">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </button>
+                </form>
+
+                <!-- Demo Credentials - Responsive Layout
+                <div class="alert alert-info">
+                    <h6 class="alert-heading"><i class="fas fa-info-circle me-1"></i>Demo Credentials</h6>
+                    <div class="row g-1">
+                        <div class="col-12 col-md-6">
+                            <small><strong>Student:</strong><br>student@sruniversity.edu / student123</small>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <small><strong>Parent:</strong><br>parent@gmail.com / parent123</small>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <small><strong>Driver:</strong><br>driver@sruniversity.edu / driver123</small>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <small><strong>Admin:</strong><br>admin@sruniversity.edu / admin123</small>
+                        </div>
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+        <div>
+        </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD - Responsive Design -->
+    <div id="studentDashboard" class="d-none mb-5">
+        <div class="dashboard-container">
+            <!-- Mobile Header -->
+            <div class="mobile-header d-md-none">
+                <div class="status-bar">
+                    <span id="currentTime">9:41</span>
+                </div>
+
+                <div class="university-header">
+                    <div class="d-flex align-items-center justify-content-between p-3 text-white sr-header">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <div class="header-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">SR UNIVERSITY</h5>
+                                <small class="opacity-75">School of CS&AI</small>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-light logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            <span class="d-none d-sm-inline">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Header -->
+            <div class="desktop-header d-none d-md-block">
+                <nav class="navbar navbar-expand-md sr-header">
+                    <div class="container-fluid">
+                        <div class="navbar-brand text-white">
+                            <i class="fas fa-graduation-cap me-2"></i>
+                            <strong>SR UNIVERSITY</strong>
+                            <small class="ms-2 opacity-75">Bus Tracking System</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <span class="text-white me-3" id="desktopTime">6:39 PM</span>
+                            <button class="btn btn-light btn-sm" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-1"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Dashboard Content - Responsive Grid -->
+            <div class="dashboard-content">
+                <div class="container-fluid">
+                    <!-- Dashboard Title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h2 class="dashboard-title">Student Dashboard</h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Main Content Area -->
+                        <div class="col-12 col-lg-8">
+                            <!-- Bus Info Card -->
+                            <div class="card mb-4 border-0 shadow-lg dashboard-card">
+                                <div class="card-body">
+                                    <div class="row align-items-center">
+                                        <div class="col-8">
+                                            <h5 class="card-title mb-2">Bus Route 12</h5>
+                                            <p class="text-muted mb-1">Next bus</p>
+                                            <h3 class="mb-0 fw-bold text-primary" id="nextBusTime">8:30 AM</h3>
+                                        </div>
+                                        <div class="col-4 text-end">
+                                            <div class="bus-icon-large">🚌</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Map Container - Responsive Height -->
+                            <div class="card mb-4 border-0 map-card">
+                                <div class="card-body position-relative map-container">
+                                    <!-- Map Background -->
+                                    <div class="position-absolute w-100 h-100"></div>
+                                    <!-- Bus Route -->
+                                    <div class="position-absolute bus-route">
+                                        <div class="route-start"></div>
+                                    </div>
+
+                                    <!-- Animated Bus -->
+                                    <div class="position-absolute bus-moving" id="busIcon">🚌</div>
+
+                                    <!-- Location Pins -->
+                                    <div class="position-absolute location-pin home-pin">📍</div>
+                                    <div class="position-absolute location-pin school-pin d-none d-md-block">🏫</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Content -->
+                        <div class="col-12 col-lg-4">
+                            <!-- Attendance Card -->
+                            <div class="card mb-4 border-0 shadow-lg dashboard-card">
+                                <div class="card-body border-green">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="mb-0">Attendance Status</h6>
+                                        <div class="status-badge bg-success">✓</div>
+                                    </div>
+                                    <p class="mb-0 text-success fw-semibold" id="attendanceStatus">Present today</p>
+                                    <small class="text-muted">Last updated: 8:15 AM</small>
+                                </div>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="row g-2 mb-4">
+                                <div class="col-6">
+                                    <div class="card border-0 shadow-sm stats-card">
+                                        <div class="card-body text-center p-3">
+                                            <div class="stats-icon text-primary mb-2">
+                                                <i class="fas fa-calendar-check"></i>
+                                            </div>
+                                            <h6 class="mb-1">This Month</h6>
+                                            <strong>95%</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card border-0 shadow-sm stats-card">
+                                        <div class="card-body text-center p-3">
+                                            <div class="stats-icon text-success mb-2">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <h6 class="mb-1">On Time</h6>
+                                            <strong>28/30</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons - Responsive Layout -->
+                    <div class="row g-2 mt-4">
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <button class="btn w-100 action-btn-modern check-in-btn" id="checkInBtn">
+                                <i class="fas fa-check mb-2"></i>
+                                <span class="d-block">Check In</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <button class="btn w-100 action-btn-modern help-btn" id="helpBtn">
+                                <i class="fas fa-question mb-2"></i>
+                                <span class="d-block">Help</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <button class="btn w-100 action-btn-modern settings-btn" onclick="showSettings()">
+                                <i class="fas fa-cog mb-2"></i>
+                                <span class="d-block">Settings</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-12 col-lg-3">
+                            <button class="btn w-100 action-btn-modern notification-btn" onclick="toggleNotifications()">
+                                <i class="fas fa-bell mb-2"></i>
+                                <span class="d-block">Alerts</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARENT DASHBOARD - Responsive Design -->
+    <div id="parentDashboard" class="d-none">
+        <div class="dashboard-container">
+            <!-- Mobile Header -->
+            <div class="mobile-header d-md-none">
+                <div class="status-bar">
+                    <span id="parentCurrentTime">9:41</span>
+                </div>
+
+                <div class="university-header">
+                    <div class="d-flex align-items-center justify-content-between p-3 text-white sr-header">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <div class="header-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">SR UNIVERSITY</h5>
+                                <small class="opacity-75">Parent Portal</small>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-light logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>
+                            <span class="d-none d-sm-inline">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Header -->
+            <div class="desktop-header d-none d-md-block">
+                <nav class="navbar navbar-expand-md sr-header">
+                    <div class="container-fluid">
+                        <div class="navbar-brand text-white">
+                            <i class="fas fa-users me-2"></i>
+                            <strong>SR UNIVERSITY</strong>
+                            <small class="ms-2 opacity-75">Parent Portal</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <span class="text-white me-3" id="parentDesktopTime">6:39 PM</span>
+                            <button class="btn btn-light btn-sm" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-1"></i>Logout
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Parent Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="container-fluid">
+                    <!-- Dashboard Title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h2 class="dashboard-title">Parent Dashboard</h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Main Content Area -->
+                        <div class="col-12 col-xl-8">
+                            <!-- Child Info Card -->
+                            <div class="card mb-4 border-0 shadow-sm dashboard-card">
+                                <div class="card-body student-board shadow-lg">
+                                    <div class="row align-items-center">
+                                        <div class="col-3 col-md-2">
+                                            <div class="student-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-9 col-md-6">
+                                            <h5 class="mb-1">Aelishala Manoj</h5>
+                                            <small class="text-muted">B.Tech - Roll No: 2303A54054</small>
+                                        </div>
+                                        <div class="col-12 col-md-4 mt-3 mt-md-0">
+                                            <div class="row text-center">
+                                                <div class="col-4">
+                                                    <h6 class="mb-1 route-info">Route</h6>
+                                                    <strong class="text-primary">12</strong>
+                                                </div>
+                                                <div class="col-4">
+                                                    <h6 class="mb-1 route-info">Bus</h6>
+                                                    <strong class="text-success">SRU-16</strong>
+                                                </div>
+                                                <div class="col-4">
+                                                    <h6 class="mb-1 route-info">Seat</h6>
+                                                    <strong class="text-warning">15A</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bus Status & Journey Progress -->
+                            <div class="card mb-4 border-0 shadow-sm dashboard-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="card-title mb-0">Bus Status</h5>
+                                        <span class="badge bg-success status-badge">Active</span>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <p class="text-muted mb-1">Next pickup at your location</p>
+                                            <h3 class="mb-3 fw-bold text-primary" id="parentBusTime">8:30 AM</h3>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <small class="text-muted">Journey Progress</small>
+                                            <div class="progress mb-2" style="height: 12px;">
+                                                <div class="progress-bar bg-warning progress-animated" role="progressbar" style="width: 45%" id="journeyProgress"></div>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <small class="text-muted">🏠 Home</small>
+                                                <small class="fw-bold">45%</small>
+                                                <small class="text-muted">🏫 College</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Tracking Map -->
+                            <div class="card mb-4 border-0 map-card">
+                                <div class="card-header bg-transparent">
+                                    <h6 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Live Location Tracking</h6>
+                                </div>
+                                <div class="card-body position-relative map-container parent-map">
+                                    <!-- Map Background -->
+                                    <div class="position-absolute w-100 h-100"></div>
+
+                                    <!-- Enhanced Bus Route -->
+                                    <div class="position-absolute parent-bus-route">
+                                        <div class="route-point home-point"></div>
+                                        <div class="route-point school-point"></div>
+                                    </div>
+
+                                    <!-- Animated Bus -->
+                                    <div class="position-absolute parent-bus-moving" id="parentBusIcon">🚌</div>
+
+                                    <!-- Location Markers -->
+                                    <div class="position-absolute location-marker home-marker">
+                                        <div class="marker-icon">🏠</div>
+                                        <div class="marker-label">Home</div>
+                                    </div>
+                                    <div class="position-absolute location-marker school-marker">
+                                        <div class="marker-icon">🏫</div>
+                                        <div class="marker-label">College</div>
+                                    </div>
+
+                                    <!-- Current Location Pulse -->
+                                    <div class="position-absolute current-location-pulse" id="currentLocationPulse"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Content -->
+                        <div class="col-12 col-xl-4">
+                            <!-- Today's Status -->
+                            <div class="card mb-4 border-0 shadow-sm dashboard-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <h6 class="mb-0">Today's Status</h6>
+                                        <span class="badge bg-success">On Board</span>
+                                    </div>
+
+                                    <div class="timeline-status">
+                                        <div class="status-item completed">
+                                            <div class="status-icon">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <div class="status-info">
+                                                <small class="text-muted d-block">Boarded</small>
+                                                <strong>7:45 AM</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="status-item active">
+                                            <div class="status-icon">
+                                                <i class="fas fa-route"></i>
+                                            </div>
+                                            <div class="status-info">
+                                                <small class="text-muted d-block">ETA College </small>
+                                                <strong>8:30 AM</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="status-item pending">
+                                            <div class="status-icon">
+                                                <i class="fas fa-home"></i>
+                                            </div>
+                                            <div class="status-info">
+                                                <small class="text-muted d-block">ETA Home</small>
+                                                <strong>4:15 PM</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Contact -->
+                            <div class="card mb-4 border-0 shadow-lg dashboard-card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Quick Contact</h6>
+                                    <div class="contact-info">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fas fa-user-circle me-2 text-primary"></i>
+                                            <div>
+                                                <strong>Mr. Rajesh Kumar</strong>
+                                                <small class="text-muted d-block">Bus Driver</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-phone me-2 text-success"></i>
+                                            <span>+91-9876543210</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parent Action Buttons -->
+                    <div class="row g-2 mt-4 mb-5">
+                        <div class="col-6 col-md-3">
+                            <button class="btn w-100 action-btn-modern call-btn" id="callDriverBtn">
+                                <i class="fas fa-phone mb-2"></i>
+                                <span class="d-block">Call Driver</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button class="btn w-100 action-btn-modern message-btn" onclick="sendMessage()">
+                                <i class="fas fa-comments mb-2"></i>
+                                <span class="d-block">Message</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button class="btn w-100 action-btn-modern support-btn" id="parentHelpBtn">
+                                <i class="fas fa-headset mb-2"></i>
+                                <span class="d-block">Support</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button class="btn w-100 action-btn-modern alerts-btn" onclick="showParentSettings()">
+                                <i class="fas fa-bell mb-2"></i>
+                                <span class="d-block">Alerts</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container position-fixed top-0 end-0 p-3 mb-5">
+        <div id="notificationToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-bus me-2 text-warning"></i>
+                <strong class="me-auto">Bus Alert</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Bus Route 12 is approaching your stop!
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>
